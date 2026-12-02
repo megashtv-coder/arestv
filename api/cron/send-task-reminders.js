@@ -1,7 +1,8 @@
 /**
  * Vercel Cron Job — dërgon një njoftim PUSH (te çdo pajisje e regjistruar,
  * shih api/save-push-subscription.js) për detyrat (menuja "Detyrat") që kanë
- * afatin (reminderdate) sot dhe nuk janë kryer ende. Të gjithë përdoruesit
+ * afatin (reminderdate) sot ose më herët dhe nuk janë kryer ende — detyrat e
+ * rregullta dhe kontrollet e tërheqjeve, një njoftim në ditë në orën 19:00 (ora e Kosovës). Të gjithë përdoruesit
  * marrin të njëjtin njoftim, njësoj siç e shohin të gjithë listën e detyrave.
  *
  * Konfiguro në Vercel dashboard:
@@ -33,13 +34,15 @@ export default async function handler(req, res) {
   }
   webpush.setVapidDetails(VAPID_SUBJECT || 'mailto:info@example.com', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY)
 
-  const today = new Date().toISOString().slice(0, 10)
+  // Data e sotme sipas orës së Kosovës (cron-i ekzekutohet në UTC)
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Belgrade' }).format(new Date())
 
   try {
+    // Detyrat e pakryera me afat sot ose më herët (të vonuara) — si ato të rregullta, si kontrollet e tërheqjeve
     const { data: tasks, error: tErr } = await supabase
       .from('tasks')
-      .select('id, customer, description')
-      .eq('reminderdate', today)
+      .select('id, customer, description, reminderdate')
+      .lte('reminderdate', today)
       .or('completed.is.null,completed.eq.false')
     if (tErr) throw tErr
 
@@ -53,10 +56,17 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, date: today, tasks: tasks.length, sent: 0, message: 'Asnjë pajisje e regjistruar për njoftime.' })
     }
 
-    const title = tasks.length === 1 ? 'Detyrë me afat sot' : `${tasks.length} detyra me afat sot`
-    const body = tasks.length === 1
-      ? `${tasks[0].customer} — ${tasks[0].description}`
-      : tasks.slice(0, 3).map(t => `${t.customer}: ${t.description}`).join(' · ') + (tasks.length > 3 ? ' …' : '')
+    // Kontrollet e tërheqjeve krijohen me ID "TSK-WD-<pagesa>" (src/components/WithdrawalFollowUp.jsx)
+    const withdrawals = tasks.filter(t => String(t.id).startsWith('TSK-WD-'))
+    const regular = tasks.filter(t => !String(t.id).startsWith('TSK-WD-'))
+    const overdue = tasks.filter(t => t.reminderdate < today).length
+
+    const title = `Detyrat e ditës: ${tasks.length}`
+    const parts = []
+    if (regular.length) parts.push(`${regular.length} ${regular.length === 1 ? 'detyrë' : 'detyra'}`)
+    if (withdrawals.length) parts.push(`${withdrawals.length} ${withdrawals.length === 1 ? 'kontroll tërheqjeje' : 'kontrolle tërheqjesh'}`)
+    const body = parts.join(' · ') + (overdue ? ` — ${overdue} të vonuara` : '') +
+      (regular.length ? `\n${regular.slice(0, 3).map(t => t.customer).join(', ')}${regular.length > 3 ? ' …' : ''}` : '')
     const payload = JSON.stringify({ title, body, url: '/?page=tasks', tag: `tasks-${today}` })
 
     const deadEndpoints = []
