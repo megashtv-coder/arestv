@@ -710,3 +710,6 @@ Llogaria është e bllokuar | The account is blocked | Il conto è bloccato | Da
 Referenti | Referrer | Referente | Empfehler | Parrain
 Kopjo nr. tërheqjes | Copy withdrawal no. | Copia n. prelievo | Abhebungs-Nr. kopieren | Copier le n° de retrait
 Kopjo numrin e tërheqjes | Copy the withdrawal number | Copia il numero del prelievo | Abhebungsnummer kopieren | Copier le numéro de retrait
+Export Excel | Export Excel | Esporta Excel | Excel-Export | Export Excel
+Nuk ka tërheqje për të kontrolluar. | No withdrawals to check. | Nessun prelievo da controllare. | Keine Abhebungen zu prüfen. | Aucun retrait à vérifier.
+Shkarko në Excel tërheqjet që duhen kontrolluar | Download the withdrawals to check as Excel | Scarica in Excel i prelievi da controllare | Zu prüfende Abhebungen als Excel herunterladen | Télécharger en Excel les retraits à vérifier

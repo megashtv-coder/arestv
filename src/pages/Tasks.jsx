@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react'
-import { Plus, Trash2, Pencil, X, Calendar, CheckCircle2, ListTodo, Search, Clock, AlertTriangle, User, Copy } from 'lucide-react'
+import { Plus, Trash2, Pencil, X, Calendar, CheckCircle2, ListTodo, Search, Clock, AlertTriangle, User, Copy, Download } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { formatDate } from '../utils/dateFormat'
 import { supabase } from '../lib/supabase'
@@ -459,6 +459,29 @@ export default function Tasks() {
     })
   }, [sectionTasks, activeFilter, search])
 
+  // Export Excel i tërheqjeve për kontroll: detyrat e kontrollit që shfaqen (filtri + kërkimi), pa ato të kryera.
+  // Të dhënat merren nga pagesa e lidhur (emri, metoda, nr. i tërheqjes, shënimi i regjistrimit).
+  const exportWithdrawals = async () => {
+    const rows = filteredTasks.filter(t => isWithdrawalTask(t) && !t.completed).map(t => {
+      const p = payments.find(x => x.id === withdrawalPaymentId(t))
+      const info = parseWithdrawalTask(t)
+      return {
+        'Emri i klientit': p?.customer || info.sender || t.customer || '',
+        'Metoda e dërgesës': p?.method || info.method || '',
+        'Numri i tërheqjes': p?.trackingNumber || (info.tracking !== '—' ? info.tracking : ''),
+        'Shënimi': p?.notes || '',
+      }
+    })
+    if (!rows.length) { if (showToast) showToast('Nuk ka tërheqje për të kontrolluar.'); return }
+    const XLSX = await import('xlsx')
+    const ws = XLSX.utils.json_to_sheet(rows)
+    ws['!cols'] = [{ wch: 28 }, { wch: 18 }, { wch: 20 }, { wch: 45 }]
+    const wb = XLSX.utils.book_new()
+    XLSX.utils.book_append_sheet(wb, ws, 'Tërheqjet')
+    XLSX.writeFile(wb, `terheqjet-per-kontroll-${new Date().toISOString().slice(0, 10)}.xlsx`)
+    if (showToast) showToast(`U eksportuan ${rows.length} tërheqje ✓`)
+  }
+
   const filterOptions = [
     { key: 'all', label: 'Të gjitha', count: totalTasks },
     { key: 'active', label: 'Aktive', count: activeTasks },
@@ -578,7 +601,18 @@ export default function Tasks() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto"><div className="relative w-full sm:w-64 flex-shrink-0">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          {section === 'auto' && (
+            <button
+              type="button"
+              onClick={exportWithdrawals}
+              title="Shkarko në Excel tërheqjet që duhen kontrolluar"
+              className="flex items-center gap-1.5 h-8 dark:h-9 px-3 rounded-xl dark:rounded-lg border border-gray-200 dark:border-transparent bg-white dark:bg-dk-card text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-dk-high transition-colors whitespace-nowrap shrink-0"
+            >
+              <Download size={14} /> Export Excel
+            </button>
+          )}
+          <div className="relative w-full sm:w-64 flex-shrink-0">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
           <input
             type="text"
