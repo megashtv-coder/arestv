@@ -212,13 +212,13 @@ function ExportPanel({ expenses, onClose }) {
 
 /* ── Modal shpenzimi ── */
 export function ExpenseModal({ expense, onClose, isFormPage }) {
-  const { setExpenses, showToast, currentOrgId, logActivity, expenseTypes } = useApp()
+  const { setExpenses, showToast, currentOrgId, logActivity } = useApp()
   const { canUsePartnerExpenseFields } = useFeatures()
   const isEdit = !!expense
   const today = new Date().toISOString().slice(0, 10)
 
   const empty = {
-    date: today, type: expenseTypes[0], vendor: '',
+    date: today, type: '', vendor: '',
     reference: '', paidBy: '',
     recurring: false, recurringFreq: 'Mujore', amount: '',
   }
@@ -249,6 +249,22 @@ export function ExpenseModal({ expense, onClose, isFormPage }) {
     }
     onClose()
   }
+
+  // Tastiera: Ctrl+I ose Ctrl+Enter (Cmd në Mac) regjistron shpenzimin nga kudo në formë (save() i kontrollon fushat).
+  // Dëgjohet në fazën "capture" dhe e ndal ngjarjen, që Ctrl+I këtu të mos hapë faturën e re.
+  const saveRef = useRef(save)
+  saveRef.current = save
+  useEffect(() => {
+    const onKey = e => {
+      if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return
+      if (e.key !== 'Enter' && e.key.toLowerCase() !== 'i') return
+      e.preventDefault()
+      e.stopPropagation()
+      if (!e.repeat) saveRef.current()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [])
 
   const formContent = (
     <div className="inv-form">
@@ -360,6 +376,7 @@ export function ExpenseModal({ expense, onClose, isFormPage }) {
           <button className="btn btn-outline flex-1" onClick={onClose}>Anulo</button>
           <button className="btn btn-primary flex-1" onClick={save}>
             {isEdit ? 'Ruaj ndryshimet' : 'Regjistro'}
+            <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+I</kbd>
           </button>
         </div>
       </div>
@@ -381,6 +398,7 @@ export function ExpenseModal({ expense, onClose, isFormPage }) {
           <button className="btn btn-outline" onClick={onClose}>Anulo</button>
           <button className="btn btn-primary" onClick={save}>
             {isEdit ? 'Ruaj ndryshimet' : 'Regjistro'}
+            <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+I</kbd>
           </button>
         </>
       }
