@@ -7,6 +7,7 @@ import ReferentSelect from '../components/ReferentSelect'
 import { depositedToOptions, trackingMethods } from '../data/mockData'
 import { round2 } from '../utils/money'
 import { checkInvoiceFresh } from '../utils/freshInvoiceCheck'
+import { paymentBelongsToInvoice } from '../utils/invoicePayments'
 import { applyFeeEdit } from '../utils/feeExpenses'
 
 /* ── horizontal chip-slider per deposit accounts ── */
@@ -89,7 +90,7 @@ function MethodPills({ value, onChange, modes }) {
 export default function PaymentModal({ invoice, payment: editPayment, onClose, isFormPage }) {
   const {
     invoices, setInvoices,
-    setPayments, setExpenses,
+    payments, setPayments, setExpenses,
     paymentModes,
     showToast, fmtRaw: fmt, logActivity,
   } = useApp()
@@ -110,6 +111,14 @@ export default function PaymentModal({ invoice, payment: editPayment, onClose, i
   const selectedInv = displayInvoice || invoices.find(i => i.id === selectedInvId)
 
   /* Form state — pre-fill from editPayment in edit mode */
+  // Borxhi i mbetur i faturës = totali − pagesat e regjistruara (njësoj si kontrolli te freshInvoiceCheck)
+  const paidOf = inv => {
+    const list = payments.filter(p => paymentBelongsToInvoice(p, inv))
+    if (list.length) return round2(list.reduce((s, p) => s + Number(p.amount || 0), 0))
+    return inv.status === 'paid' ? Number(inv.amount) || 0 : 0
+  }
+  const remainingOf = inv => Math.max(0, round2((Number(inv.amount) || 0) - paidOf(inv)))
+
   const [form, setForm] = useState(isEdit ? {
     amount:         String(editPayment.amount),
     date:           editPayment.date,
@@ -121,7 +130,7 @@ export default function PaymentModal({ invoice, payment: editPayment, onClose, i
     notes:          editPayment.notes || '',
     trackingNumber: editPayment.trackingNumber || '',
   } : {
-    amount:         invoice?.amount ?? '',
+    amount:         invoice ? remainingOf(invoice) : '',
     date:           today,
     method:         paymentModes[0],
     depositAccount: '',
@@ -322,7 +331,15 @@ export default function PaymentModal({ invoice, payment: editPayment, onClose, i
               {displayInvoice.id} — {displayInvoice.customer}
             </p>
           </div>
-          <span className="font-bold text-blue-500 text-lg">{fmt(displayInvoice.amount)}</span>
+          {!isEdit && paidOf(displayInvoice) > 0 ? (
+            // Pagesë e pjesshme: tregohet borxhi i mbetur, jo totali
+            <div className="text-right">
+              <span className="font-bold text-blue-500 text-lg">{fmt(remainingOf(displayInvoice))}</span>
+              <p className="text-[11px] text-blue-400 font-medium">mbetet nga {fmt(displayInvoice.amount)} (paguar {fmt(paidOf(displayInvoice))})</p>
+            </div>
+          ) : (
+            <span className="font-bold text-blue-500 text-lg">{fmt(displayInvoice.amount)}</span>
+          )}
         </div>
       ) : (
         <FormGroup label="Zgjidh faturën *">
@@ -332,13 +349,13 @@ export default function PaymentModal({ invoice, payment: editPayment, onClose, i
             onChange={e => {
               setSelectedInvId(e.target.value)
               const inv = invoices.find(i => i.id === e.target.value)
-              if (inv) set('amount', inv.amount)
+              if (inv) set('amount', remainingOf(inv))
             }}
           >
             <option value="">— Zgjidh faturën —</option>
             {unpaidInvoices.map(i => (
               <option key={i.id} value={i.id}>
-                {i.id} · {i.customer} · {fmt(i.amount)}
+                {i.id} · {i.customer} · {fmt(i.amount)}{i.status === 'partial' ? ` (mbetet ${fmt(remainingOf(i))})` : ''}
               </option>
             ))}
           </select>
