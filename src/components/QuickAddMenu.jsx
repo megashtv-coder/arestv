@@ -12,7 +12,7 @@ import { UserModal } from './UserModal'
 const ITEMS = [
   { id: 'invoice',  label: 'Faturë e Re',    icon: FileText,   shortcut: 'Ctrl+I', chip: 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300' },
   { id: 'expense',  label: 'Shpenzim i Ri',  icon: DollarSign, shortcut: 'Ctrl+E', chip: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-300' },
-  { id: 'task',     label: 'Detyrë e Re',    icon: ListTodo,   chip: 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300' },
+  { id: 'task',     label: 'Detyrë e Re',    icon: ListTodo,   shortcut: 'Ctrl+T', chip: 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300' },
   { id: 'customer', label: 'Klient i Ri',    icon: UserPlus,   chip: 'bg-sky-50 text-sky-600 dark:bg-sky-900/30 dark:text-sky-300' },
   { id: 'item',     label: 'Produkt i Ri',   icon: Package,    chip: 'bg-violet-50 text-violet-600 dark:bg-violet-900/30 dark:text-violet-300' },
   { id: 'payment',  label: 'Pagesë e Re',    icon: CreditCard, chip: 'bg-teal-50 text-teal-600 dark:bg-teal-900/30 dark:text-teal-300' },

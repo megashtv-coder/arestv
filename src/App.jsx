@@ -54,7 +54,7 @@ const ORG_PAGES = {
 
 function OrgAppLayout() {
   const {
-    page, navigate, loading, toast, setToast, modal, darkMode, showToast,
+    page, navigate, loading, toast, setToast, modal, darkMode, showToast, setTasksAddOpen,
     invoices, customers, items, payments, expenses, users,
     vendors, transfers, activityLog, representatives, paymentModes, depositAccounts, organizations,
   } = useApp()
@@ -67,20 +67,23 @@ function OrgAppLayout() {
 
   const PageComponent = ORG_PAGES[basePage] || Dashboard
 
-  // Ctrl+I → faturë e re, Ctrl+E → shpenzim i ri, nga kudo në app
+  // Ctrl+I → faturë e re, Ctrl+E → shpenzim i ri, Ctrl+T → detyrë e re, nga kudo në app
+  // (Ctrl+T e marrin vetëm aplikacionet e instaluara; në një tab normal shfletuesi e hap tab të ri vetë)
   // (jo kur një formë fature/shpenzimi është tashmë e hapur — s'humbet çka po shkruhet)
   useEffect(() => {
     const onKey = (e) => {
       if (!e.ctrlKey || e.shiftKey || e.altKey || e.metaKey || e.repeat) return
-      const target = { i: 'invoices:create', e: 'expenses:create' }[e.key.toLowerCase()]
+      const key = e.key.toLowerCase()
+      const target = { i: 'invoices:create', e: 'expenses:create', t: 'tasks' }[key]
       if (!target) return
       e.preventDefault()
       if (page.startsWith('invoices:') || page.startsWith('expenses:')) return
       navigate(target)
+      if (key === 't') setTasksAddOpen(true)   // hap drejt dritaren "Detyrë e Re" (si butoni te menuja "+")
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [page, navigate])
+  }, [page, navigate, setTasksAddOpen])
 
   // Check for pending auto-notifications once per session (not on every state change)
   const notifChecked = useRef(false)

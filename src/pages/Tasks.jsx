@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect, useRef } from 'react'
 import { Plus, Trash2, Pencil, X, Calendar, CheckCircle2, ListTodo, Search, Clock, AlertTriangle, User, Copy, Download } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { formatDate } from '../utils/dateFormat'
@@ -37,6 +37,20 @@ function TaskModal({ task, onClose, onSave, customers }) {
     }
     onSave(formData)
   }
+
+  // Ctrl+Enter (Cmd+Enter) ruan detyrën nga kudo në dritare
+  const submitRef = useRef(handleSubmit)
+  submitRef.current = handleSubmit
+  useEffect(() => {
+    const onKey = e => {
+      if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return
+      e.preventDefault()
+      e.stopPropagation()
+      if (!e.repeat) submitRef.current()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [])
 
   return (
     <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-50 p-4">
@@ -107,6 +121,7 @@ function TaskModal({ task, onClose, onSave, customers }) {
               className="flex-1 px-4 py-2 bg-blue-500 hover:bg-blue-600 dark:bg-accent dark:hover:bg-accent/90 text-white dark:text-accent-on font-bold rounded-lg transition-colors"
             >
               Ruaj
+              <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+Enter</kbd>
             </button>
             <button
               onClick={onClose}
@@ -334,7 +349,7 @@ export default function Tasks() {
   // flamur (AppContext) — hapim modalin lokal të shtimit dhe e fikim flamurin.
   useEffect(() => {
     if (tasksAddOpen) {
-      handleAddTask()
+      if (!showModal) handleAddTask()   // dritare e hapur: s'humbet çka po shkruhet
       setTasksAddOpen(false)
     }
   }, [tasksAddOpen])
