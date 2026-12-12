@@ -67,13 +67,16 @@ function OrgAppLayout() {
 
   const PageComponent = ORG_PAGES[basePage] || Dashboard
 
-  // Ctrl+I hap formën e faturës së re nga kudo në app (jo kur një formë fature është tashmë e hapur — s'humbet çka po shkruhet)
+  // Ctrl+I → faturë e re, Ctrl+E → shpenzim i ri, nga kudo në app
+  // (jo kur një formë fature/shpenzimi është tashmë e hapur — s'humbet çka po shkruhet)
   useEffect(() => {
     const onKey = (e) => {
-      if (!e.ctrlKey || e.shiftKey || e.altKey || e.metaKey || e.repeat || e.key.toLowerCase() !== 'i') return
+      if (!e.ctrlKey || e.shiftKey || e.altKey || e.metaKey || e.repeat) return
+      const target = { i: 'invoices:create', e: 'expenses:create' }[e.key.toLowerCase()]
+      if (!target) return
       e.preventDefault()
-      if (page.startsWith('invoices:')) return
-      navigate('invoices:create')
+      if (page.startsWith('invoices:') || page.startsWith('expenses:')) return
+      navigate(target)
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)

@@ -250,14 +250,13 @@ export function ExpenseModal({ expense, onClose, isFormPage }) {
     onClose()
   }
 
-  // Tastiera: Ctrl+I ose Ctrl+Enter (Cmd në Mac) regjistron shpenzimin nga kudo në formë (save() i kontrollon fushat).
-  // Dëgjohet në fazën "capture" dhe e ndal ngjarjen, që Ctrl+I këtu të mos hapë faturën e re.
+  // Tastiera: Ctrl+Enter (Cmd në Mac) regjistron shpenzimin nga kudo në formë (save() i kontrollon fushat).
+  // Dëgjohet në fazën "capture", që lista e hapur e llojit të mos e kapë Enter-in më parë.
   const saveRef = useRef(save)
   saveRef.current = save
   useEffect(() => {
     const onKey = e => {
-      if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return
-      if (e.key !== 'Enter' && e.key.toLowerCase() !== 'i') return
+      if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return
       e.preventDefault()
       e.stopPropagation()
       if (!e.repeat) saveRef.current()
@@ -376,7 +375,7 @@ export function ExpenseModal({ expense, onClose, isFormPage }) {
           <button className="btn btn-outline flex-1" onClick={onClose}>Anulo</button>
           <button className="btn btn-primary flex-1" onClick={save}>
             {isEdit ? 'Ruaj ndryshimet' : 'Regjistro'}
-            <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+I</kbd>
+            <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+Enter</kbd>
           </button>
         </div>
       </div>
@@ -398,7 +397,7 @@ export function ExpenseModal({ expense, onClose, isFormPage }) {
           <button className="btn btn-outline" onClick={onClose}>Anulo</button>
           <button className="btn btn-primary" onClick={save}>
             {isEdit ? 'Ruaj ndryshimet' : 'Regjistro'}
-            <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+I</kbd>
+            <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+Enter</kbd>
           </button>
         </>
       }
