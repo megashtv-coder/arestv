@@ -150,8 +150,8 @@ export default function Header() {
   }, [invoices, payments, expenses, actualCurrentYear])
 
   return (
-    <header className={`safe-top h-12 sm:h-14 bg-blue-50 dark:bg-dk-bg/90 dark:backdrop-blur-xl border-b border-blue-100 dark:border-transparent dark:shadow-[0_1px_8px_rgba(0,0,0,0.25)] flex items-center px-3 sm:px-5 dark:md:px-6 gap-2 sm:gap-4 sticky top-0 z-30 transition-colors ${page === 'dashboard' ? 'header-wrap' : ''}`}>
-      <div className="flex items-center gap-2 flex-1 min-w-0">
+    <header className="safe-top h-12 sm:h-14 bg-blue-50 dark:bg-dk-bg/90 dark:backdrop-blur-xl border-b border-blue-100 dark:border-transparent dark:shadow-[0_1px_8px_rgba(0,0,0,0.25)] flex items-center px-2 sm:px-5 dark:md:px-6 gap-1 sm:gap-4 sticky top-0 z-30 transition-colors">
+      <div className={`flex items-center gap-2 flex-1 min-w-0 ${page === 'dashboard' ? 'max-sm:hidden' : ''}`}>
         {page === 'dashboard' ? (
           <div className="hidden sm:block min-w-0">
             <h1 className="text-sm sm:text-base font-bold text-gray-800 dark:text-gray-100 truncate">
@@ -170,7 +170,7 @@ export default function Header() {
 
       {/* Filtri i periudhës së Dashboard-it — shfaqet vetëm kur page === 'dashboard' */}
       {page === 'dashboard' && (
-        <div className="order-last w-full justify-end pb-0.5 sm:order-none sm:w-auto sm:pb-0 flex items-center gap-1 sm:gap-1.5 flex-shrink-0 sm:pr-2 sm:mr-0.5 sm:border-r border-blue-200/70 dark:border-white/10">
+        <div className="hdr-filters max-sm:ml-auto flex items-center gap-1 sm:gap-1.5 flex-shrink-0 pr-1 sm:pr-2 sm:mr-0.5 border-r border-blue-200/70 dark:border-white/10">
           <DarkSelect
             icon={CalendarDays}
             value={dashboardMonth ?? 'all'}
@@ -461,8 +461,8 @@ export default function Header() {
         {darkMode ? <Sun size={18} className="text-amber-500" /> : <Moon size={18} />}
       </button>
 
-      {/* Avatari i profilit + menuja */}
-      <ProfileMenu />
+      {/* Avatari i profilit + menuja — vetëm desktop; në telefon/tablet “Cilësimet” dhe “Dilni” janë te sidebar-i */}
+      <div className="hidden lg:block"><ProfileMenu /></div>
 
       {/* Menuja (telefon/tablet) — në anën e djathtë, afër gishtit; sidebar-i hapet prapë nga e majta */}
       <button className="icon-btn lg:hidden flex-shrink-0 p-1.5 sm:p-2" onClick={() => setSidebarOpen(true)} aria-label="Menuja">

@@ -289,9 +289,11 @@ html.dark { background-color: theme('colors.dk.bg'); }
 body { min-height: 100vh; min-height: 100dvh; }
 header.safe-top { padding-top: env(safe-area-inset-top); height: calc(3rem + env(safe-area-inset-top)); }
 @media (min-width: 640px) { header.safe-top { height: calc(3.5rem + env(safe-area-inset-top)); } }
-/* Telefon, Dashboard: filtrat bien në rresht të dytë, që butonat (edhe menuja djathtas) të mos dalin jashtë ekranit */
+/* Telefon, Dashboard: filtrat ngushtohen aq sa duhet, që butoni i menusë (djathtas) të mos dalë kurrë jashtë ekranit */
 @media (max-width: 639px) {
-  header.safe-top.header-wrap { height: auto; flex-wrap: wrap; row-gap: 0.25rem; padding-top: calc(0.375rem + env(safe-area-inset-top)); padding-bottom: 0.375rem; }
+  .hdr-filters, .hdr-filters > div:first-child, .hdr-filters > div:first-child > button { min-width: 0; flex-shrink: 1; }
+  .hdr-filters > div:first-child > button { max-width: 100%; }
+  .hdr-filters button { padding-left: 0.375rem; padding-right: 0.375rem; column-gap: 0.25rem; }
 }
 aside.safe-top-pad { padding-top: env(safe-area-inset-top); }
 .fab { bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
