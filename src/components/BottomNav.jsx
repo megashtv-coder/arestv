@@ -23,7 +23,7 @@ export default function BottomNav() {
   return (
     // z-40 që menuja "+" të dalë mbi butonin e chat-it; kur hapet sidebar-i, bie poshtë hijes së tij
     <nav className={`lg:hidden fixed inset-x-0 bottom-0 ${sidebarOpen ? 'z-30' : 'z-40'} grid grid-cols-5 items-center px-1 pb-[env(safe-area-inset-bottom)] bg-white dark:bg-dk-side border-t border-gray-200 dark:border-white/5`}>
-      {tab('dashboard', Home, 'Ballina')}
+      {tab('dashboard', Home, 'Dashboard')}
       {tab('invoices', FileText, 'Faturat')}
       <QuickAddMenu bottom />
       {tab('tasks', CheckSquare, 'Detyrat')}
