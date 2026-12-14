@@ -43,6 +43,12 @@ export default defineConfig({
         scope: '/',
         lang: 'sq',
         categories: ['finance', 'business', 'productivity'],
+        // Shkurtoret te ikona e app-it (mbaje gishtin mbi ikonë / klik i djathtë te taskbar) — i trajton App.jsx
+        shortcuts: [
+          { name: 'Faturë e re',   short_name: 'Faturë',   url: '/?shortcut=invoice', icons: [{ src: 'shortcut-invoice.png', sizes: '192x192', type: 'image/png' }] },
+          { name: 'Shpenzim i ri', short_name: 'Shpenzim', url: '/?shortcut=expense', icons: [{ src: 'shortcut-expense.png', sizes: '192x192', type: 'image/png' }] },
+          { name: 'Detyrë e re',   short_name: 'Detyrë',   url: '/?shortcut=task',    icons: [{ src: 'shortcut-task.png',    sizes: '192x192', type: 'image/png' }] },
+        ],
         icons: [
           { src: 'pwa_icon_192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa_icon_512.png', sizes: '512x512', type: 'image/png' },

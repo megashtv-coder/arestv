@@ -54,7 +54,7 @@ const ORG_PAGES = {
 
 function OrgAppLayout() {
   const {
-    page, navigate, loading, toast, setToast, modal, darkMode, showToast, setTasksAddOpen,
+    page, navigate, loading, dbLoading, toast, setToast, modal, darkMode, showToast, setTasksAddOpen,
     invoices, customers, items, payments, expenses, users,
     vendors, transfers, activityLog, representatives, paymentModes, depositAccounts, organizations,
   } = useApp()
@@ -66,6 +66,22 @@ function OrgAppLayout() {
   const editId = pageMatch[2] // Only for edit routes
 
   const PageComponent = ORG_PAGES[basePage] || Dashboard
+
+  // Shkurtoret te ikona e app-it (manifest "shortcuts" te vite.config.js): /?shortcut=invoice|expense|task.
+  // Presim sa të ngarkohen të dhënat (dbLoading), që forma të mos hapet me lista bosh.
+  const shortcutDone = useRef(false)
+  useEffect(() => {
+    if (dbLoading || shortcutDone.current) return
+    shortcutDone.current = true
+    const url = new URL(window.location)
+    if (!url.searchParams.has('shortcut')) return
+    const target = { invoice: 'invoices:create', expense: 'expenses:create', task: 'tasks' }[url.searchParams.get('shortcut')]
+    url.searchParams.delete('shortcut')
+    window.history.replaceState(window.history.state, '', url.toString())
+    if (!target) return
+    navigate(target)
+    if (target === 'tasks') setTasksAddOpen(true)
+  }, [dbLoading, navigate, setTasksAddOpen])
 
   // Ctrl+I → faturë e re, Ctrl+E → shpenzim i ri, Ctrl+T → detyrë e re, nga kudo në app
   // (Ctrl+T e marrin vetëm aplikacionet e instaluara; në një tab normal shfletuesi e hap tab të ri vetë)
