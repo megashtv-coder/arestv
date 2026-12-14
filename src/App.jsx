@@ -5,6 +5,7 @@ import RoleBasedRouter from './components/RoleBasedRouter'
 import Login from './pages/Login'
 import Sidebar from './components/Sidebar'
 import Header from './components/Header'
+import BottomNav from './components/BottomNav'
 import { Toast, LoadingSkeleton } from './components/UI'
 import { useEffect, useState, useRef, lazy, Suspense } from 'react'
 import AutoNotificationService from './services/AutoNotificationService'
@@ -163,7 +164,7 @@ function OrgAppLayout() {
       <Sidebar />
       <div className="flex-1 flex flex-col min-h-screen overflow-hidden">
         <Header />
-        <main className={`flex-1 p-3 sm:p-5 md:p-6 pb-24 sm:pb-24 md:pb-24 overflow-y-auto ${darkMode ? 'bg-dk-bg' : 'bg-gray-50'}`}>
+        <main className={`flex-1 p-3 sm:p-5 md:p-6 pb-36 sm:pb-36 md:pb-36 lg:pb-24 overflow-y-auto ${darkMode ? 'bg-dk-bg' : 'bg-gray-50'}`}>
           {loading ? <LoadingSkeleton /> : (
             <Suspense fallback={<LoadingSkeleton />}>
               <PageComponent />
@@ -181,6 +182,8 @@ function OrgAppLayout() {
       )}
 
       <AIChatFloat />
+
+      <BottomNav />
     </div>
   )
 }

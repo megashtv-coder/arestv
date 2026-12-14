@@ -3,8 +3,7 @@ import {
   LayoutDashboard, FileText, Users as UsersIcon, Receipt, BarChart2,
   Package, CreditCard, Settings, ChevronRight, X, Bell,
   Truck, TrendingUp, ChevronLeft, UserCog, LogOut, CheckSquare,
-  Zap, Server,
-} from 'lucide-react'
+  Zap, Server, Sun, Moon } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import { useConfirmLogout } from './LogoutConfirm'
 import { useFeatures } from '../features/useFeatures'
@@ -12,7 +11,7 @@ import { supabase } from '../lib/supabase'
 
 export default function Sidebar() {
   const {
-    page, navigate, sidebarOpen, setSidebarOpen,
+    page, navigate, sidebarOpen, setSidebarOpen, darkMode, setDarkMode,
     invoices, sidebarCollapsed, setSidebarCollapsed, currentUser, logout,
   } = useApp()
   const askLogout = useConfirmLogout()
@@ -200,6 +199,15 @@ export default function Sidebar() {
 
         {/* Logout button */}
         <div className={`px-2 py-3 border-t border-blue-100 mt-auto dark:border-white/5`}>
+          {/* Tema — vetëm telefon/tablet (në desktop është te header-i) */}
+          <button
+            type="button"
+            className="sidebar-item w-full lg:hidden cursor-pointer"
+            onClick={() => setDarkMode(v => !v)}
+          >
+            {darkMode ? <Sun size={18} className="flex-shrink-0 text-amber-500" /> : <Moon size={18} className="flex-shrink-0" />}
+            <span className="font-medium">{darkMode ? 'Modaliteti i bardhë' : 'Modaliteti i errët'}</span>
+          </button>
           <button
             type="button"
             className={`sidebar-item w-full text-blue-500 hover:bg-blue-200/70 dark:hover:bg-blue-900/20 hover:text-blue-600 cursor-pointer transition-all ${sidebarCollapsed ? 'justify-center px-2' : ''}`}

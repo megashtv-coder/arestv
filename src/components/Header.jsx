@@ -1,5 +1,5 @@
 import {
-  Search, Bell, Moon, Sun, Menu, ChevronDown, Check,
+  Search, Bell, Moon, Sun, ChevronDown, Check,
   Eye, EyeOff, Download, FileSpreadsheet, CalendarDays,
 } from 'lucide-react'
 import { useApp } from '../context/AppContext'
@@ -37,7 +37,7 @@ const PAGE_TITLES = {
 export default function Header() {
   const {
     page, currency, setCurrency, darkMode, setDarkMode,
-    setSidebarOpen, invoices, payments, expenses, customers, navigate, currentUser, setTasksSectionRequest,
+    invoices, payments, expenses, customers, navigate, currentUser, setTasksSectionRequest,
     invoicesHidden, setInvoicesHidden,
     moneyHidden, toggleMoneyHidden, moneyPages,
     invoicesExportOpen, setInvoicesExportOpen,
@@ -150,8 +150,8 @@ export default function Header() {
   }, [invoices, payments, expenses, actualCurrentYear])
 
   return (
-    <header className="safe-top h-12 sm:h-14 bg-blue-50 dark:bg-dk-bg/90 dark:backdrop-blur-xl border-b border-blue-100 dark:border-transparent dark:shadow-[0_1px_8px_rgba(0,0,0,0.25)] flex items-center px-2 sm:px-5 dark:md:px-6 gap-1 sm:gap-4 sticky top-0 z-30 transition-colors">
-      <div className={`flex items-center gap-2 flex-1 min-w-0 ${page === 'dashboard' ? 'max-sm:hidden' : ''}`}>
+    <header className="safe-top h-12 sm:h-14 bg-blue-50 dark:bg-dk-bg/90 dark:backdrop-blur-xl border-b border-blue-100 dark:border-transparent dark:shadow-[0_1px_8px_rgba(0,0,0,0.25)] flex items-center px-3 sm:px-5 dark:md:px-6 gap-2 sm:gap-4 sticky top-0 z-30 transition-colors">
+      <div className="flex items-center gap-2 flex-1 min-w-0">
         {page === 'dashboard' ? (
           <div className="hidden sm:block min-w-0">
             <h1 className="text-sm sm:text-base font-bold text-gray-800 dark:text-gray-100 truncate">
@@ -170,7 +170,7 @@ export default function Header() {
 
       {/* Filtri i periudhës së Dashboard-it — shfaqet vetëm kur page === 'dashboard' */}
       {page === 'dashboard' && (
-        <div className="hdr-filters max-sm:ml-auto flex items-center gap-1 sm:gap-1.5 flex-shrink-0 pr-1 sm:pr-2 sm:mr-0.5 border-r border-blue-200/70 dark:border-white/10">
+        <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0 pr-1 sm:pr-2 mr-0.5 border-r border-blue-200/70 dark:border-white/10">
           <DarkSelect
             icon={CalendarDays}
             value={dashboardMonth ?? 'all'}
@@ -320,8 +320,8 @@ export default function Header() {
         </div>
       )}
 
-      {/* Butoni "+" me menunë "Shto të re" */}
-      <QuickAddMenu />
+      {/* Butoni "+" me menunë "Shto të re" — në telefon/tablet është te shiriti poshtë */}
+      <div className="hidden lg:block"><QuickAddMenu /></div>
 
       {/* Currency selector */}
       <div className="relative hidden xs:block flex-shrink-0">
@@ -454,7 +454,7 @@ export default function Header() {
 
       {/* Dark mode toggle */}
       <button
-        className="icon-btn"
+        className="icon-btn hidden lg:flex"
         onClick={() => setDarkMode(v => !v)}
         title={darkMode ? 'Modaliteti i bardhë' : 'Modaliteti i errët'}
       >
@@ -463,11 +463,6 @@ export default function Header() {
 
       {/* Avatari i profilit + menuja — vetëm desktop; në telefon/tablet “Cilësimet” dhe “Dilni” janë te sidebar-i */}
       <div className="hidden lg:block"><ProfileMenu /></div>
-
-      {/* Menuja (telefon/tablet) — në anën e djathtë, afër gishtit; sidebar-i hapet prapë nga e majta */}
-      <button className="icon-btn lg:hidden flex-shrink-0 p-1.5 sm:p-2" onClick={() => setSidebarOpen(true)} aria-label="Menuja">
-        <Menu size={18} />
-      </button>
     </header>
   )
 }

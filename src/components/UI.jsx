@@ -21,7 +21,7 @@ export function StatusBadge({ status }) {
 export function Toast({ msg, type, onClose }) {
   const isSuccess = type === 'success'
   return (
-    <div className={`fixed bottom-6 right-6 z-[9999] flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl text-white text-sm font-semibold toast-enter ${isSuccess ? 'bg-emerald-600' : 'bg-blue-500'}`}>
+    <div className={`fixed bottom-24 lg:bottom-6 right-6 z-[9999] flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl text-white text-sm font-semibold toast-enter ${isSuccess ? 'bg-emerald-600' : 'bg-blue-500'}`}>
       {isSuccess ? <CheckCircle size={16} /> : <AlertCircle size={16} />}
       {msg}
       <button onClick={onClose} className="ml-2 opacity-70 hover:opacity-100"><X size={14} /></button>
