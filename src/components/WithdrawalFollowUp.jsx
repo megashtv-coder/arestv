@@ -103,5 +103,26 @@ export default function WithdrawalFollowUp() {
     return () => clearTimeout(t)
   }, [isAdmin, payments.length])
 
+  // Tërheqja kaloi në "U tërhoq" (nga kudo: Barazimi, editimi i pagesës) → detyra automatike e saj mbyllet vetë (Done).
+  // Pyesim bazën vetëm për detyrat TSK-WD të hapura dhe mbyllim ato që pagesa e tyre është tashmë e tërhequr.
+  // Nuk preket asnjë pagesë; kjo mbyll edhe detyra të vjetra të hapura për tërheqje që janë tashmë të tërhequra.
+  const withdrawnCount = (payments || []).reduce((n, p) => n + (p.withdrawalStatus === 'withdrawn' ? 1 : 0), 0)
+  useEffect(() => {
+    if (!currentUser || !supabase || !withdrawnCount) return
+    let cancelled = false
+    const t = setTimeout(async () => {
+      const withdrawn = new Set((latest.current.payments || []).filter(p => p.withdrawalStatus === 'withdrawn').map(p => `TSK-WD-${p.id}`))
+      const { data, error } = await supabase.from('tasks').select('id').like('id', 'TSK-WD-%').eq('completed', false)
+      if (cancelled || error || !data?.length) return
+      const ids = data.map(r => r.id).filter(id => withdrawn.has(id))
+      if (!ids.length) return
+      const { error: upErr } = await supabase.from('tasks')
+        .update({ completed: true, completedat: new Date().toISOString() })
+        .in('id', ids).eq('completed', false)
+      if (upErr) console.error('[WithdrawalFollowUp] Done update error:', upErr)
+    }, 3000)
+    return () => { cancelled = true; clearTimeout(t) }
+  }, [currentUser?.id, withdrawnCount])
+
   return null
 }
