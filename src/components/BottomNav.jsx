@@ -1,4 +1,4 @@
-import { Home, FileText, CheckSquare, Menu } from 'lucide-react'
+import { Home, FileText, CreditCard, Menu } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import QuickAddMenu from './QuickAddMenu'
 
@@ -9,12 +9,14 @@ export default function BottomNav() {
   const item = 'flex flex-col items-center justify-center gap-1 h-14 text-[11px] font-semibold transition-colors'
   const idle = 'text-gray-500 dark:text-gray-400'
 
+  const PAYMENTS_GROUP = ['payments', 'stripe', 'paymentnames', 'settlement']
+  const isActive = id => (id === 'payments' ? PAYMENTS_GROUP.includes(current) : current === id)
   const tab = (id, Icon, label) => (
     <button
       type="button"
       onClick={() => navigate(id)}
-      aria-current={current === id ? 'page' : undefined}
-      className={`${item} ${current === id ? 'text-blue-500 dark:text-accent' : idle}`}
+      aria-current={isActive(id) ? 'page' : undefined}
+      className={`${item} ${isActive(id) ? 'text-blue-500 dark:text-accent' : idle}`}
     >
       <Icon size={21} />{label}
     </button>
@@ -26,7 +28,7 @@ export default function BottomNav() {
       {tab('dashboard', Home, 'Dashboard')}
       {tab('invoices', FileText, 'Faturat')}
       <QuickAddMenu bottom />
-      {tab('tasks', CheckSquare, 'Detyrat')}
+      {tab('payments', CreditCard, 'Pagesat')}
       <button type="button" onClick={() => setSidebarOpen(true)} className={`${item} ${idle}`} aria-label="Menuja">
         <Menu size={21} />Menuja
       </button>
