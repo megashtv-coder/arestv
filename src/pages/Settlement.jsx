@@ -89,7 +89,8 @@ export default function Settlement() {
   const [search, setSearch] = useState('')
   const [monthFilt, setMonthFilt] = useState('all')
   const [statusFilt, setStatusFilt] = useState('all')   // statusi i tërheqjes: pending | withdrawn | missing
-  const [settleFilt, setSettleFilt] = useState('all')   // statusi i barazimit: settled | unsettled
+  // Statusi i barazimit: 'open' (parazgjedhja) fsheh të barazuarat | all | settled | unsettled
+  const [settleFilt, setSettleFilt] = useState('open')
 
   const relevant = useMemo(
     () => payments.filter(p => WITHDRAWAL_METHODS.includes(p.method) && (p.date || '') >= TRACKING_START_DATE),
@@ -103,7 +104,8 @@ export default function Settlement() {
     if (monthFilt !== 'all') result = result.filter(p => (p.date || '').startsWith(monthFilt))
     if (statusFilt !== 'all') result = result.filter(p => (p.withdrawalStatus || 'pending') === statusFilt)
     // "Pa barazuar" = u tërhoq por ende pa barazuar me personin (si te totali "Ende pa u tërhequr/Për t'u marrë")
-    if (settleFilt === 'settled') result = result.filter(p => !!p.settled)
+    if (settleFilt === 'open') result = result.filter(p => !p.settled)
+    else if (settleFilt === 'settled') result = result.filter(p => !!p.settled)
     else if (settleFilt === 'unsettled') result = result.filter(p => (p.withdrawalStatus || 'pending') === 'withdrawn' && !p.settled)
     if (search.trim()) {
       const q = search.trim().toLowerCase()
@@ -276,6 +278,7 @@ export default function Settlement() {
           value={settleFilt}
           onChange={e => setSettleFilt(e.target.value)}
         >
+          <option value="open">Pa të barazuarat</option>
           <option value="all">Të gjitha barazimet</option>
           <option value="settled">Barazuar</option>
           <option value="unsettled">Pa barazuar</option>
@@ -288,7 +291,9 @@ export default function Settlement() {
         <EmptyState
           icon={Scale}
           title="Nuk ka pagesa"
-          sub={relevant.length === 0 ? 'Asnjë pagesë Western Union, Ria apo Money Gram ende' : 'Provo kërkim tjetër'}
+          sub={relevant.length === 0 ? 'Asnjë pagesë Western Union, Ria apo Money Gram ende'
+            : settleFilt === 'open' && totals.settledCount > 0 ? 'Të barazuarat janë të fshehura — zgjidh "Të gjitha barazimet" për t\'i parë.'
+            : 'Provo kërkim tjetër'}
         />
       ) : (
         <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/90 dark:border-gray-700 shadow-sm overflow-hidden">
