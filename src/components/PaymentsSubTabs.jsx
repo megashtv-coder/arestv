@@ -18,12 +18,12 @@ export default function PaymentsSubTabs() {
   const { page, navigate } = useApp()
 
   return (
-    <div className="flex gap-1 bg-gray-200/60 dark:bg-dk-low dark:border dark:border-white/[0.07] rounded-2xl dark:rounded-xl p-1 overflow-x-auto w-fit max-w-full">
+    <div className="flex gap-1 bg-gray-200/60 dark:bg-dk-low dark:border dark:border-white/[0.07] rounded-2xl dark:rounded-xl p-1 overflow-x-auto w-full sm:w-fit max-w-full">
       {TABS.map(({ id, label, icon: Icon }) => (
         <button
           key={id}
           onClick={() => navigate(id)}
-          className={`flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
+          className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
             page === id
               ? 'bg-white dark:bg-dk-high text-gray-900 dark:text-white shadow-sm dark:border dark:border-white/[0.07]'
               : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 dark:hover:bg-dk-card'
