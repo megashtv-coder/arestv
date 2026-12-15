@@ -186,20 +186,20 @@ export default function Settlement() {
       <PaymentsSubTabs />
 
       {/* Statistika */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/90 dark:border-gray-700 shadow-sm p-4 border-l-4 border-l-blue-400 dark:border-l-blue-500">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/90 dark:border-gray-700 shadow-sm p-3 sm:p-4 border-l-4 border-l-blue-400 dark:border-l-blue-500">
           <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">Për t'u marrë prej personave</p>
-          <p className="text-xl font-black font-mono text-blue-600 dark:text-blue-400 mt-0.5">{fmt(totals.due)}</p>
+          <p className="text-lg sm:text-xl font-black font-mono text-blue-600 dark:text-blue-400 mt-0.5">{fmt(totals.due)}</p>
           <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">U tërhoq, ende pa u barazuar</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/90 dark:border-gray-700 shadow-sm p-4 border-l-4 border-l-amber-400 dark:border-l-amber-500">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/90 dark:border-gray-700 shadow-sm p-3 sm:p-4 border-l-4 border-l-amber-400 dark:border-l-amber-500">
           <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">Ende pa u tërhequr</p>
-          <p className="text-xl font-black font-mono text-amber-600 dark:text-amber-400 mt-0.5">{fmt(totals.pending)}</p>
+          <p className="text-lg sm:text-xl font-black font-mono text-amber-600 dark:text-amber-400 mt-0.5">{fmt(totals.pending)}</p>
           <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">S'ka konfirmim akoma</p>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/90 dark:border-gray-700 shadow-sm p-4 border-l-4 border-l-emerald-400 dark:border-l-emerald-500">
+        <div className="hidden sm:block bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/90 dark:border-gray-700 shadow-sm p-3 sm:p-4 border-l-4 border-l-emerald-400 dark:border-l-emerald-500">
           <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">Barazuar</p>
-          <p className="text-xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">{fmt(totals.settledSum)}</p>
+          <p className="text-lg sm:text-xl font-black font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">{fmt(totals.settledSum)}</p>
           <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">{totals.settledCount} {totals.settledCount === 1 ? 'pagesë' : 'pagesa'}</p>
         </div>
       </div>
