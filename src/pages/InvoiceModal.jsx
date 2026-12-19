@@ -13,6 +13,7 @@ import CountrySelect from '../components/CountrySelect'
 import { ContactImportButton } from '../features/contacts'
 import { round2 } from '../utils/money'
 import { reserveInvoiceId } from '../utils/invoiceNumber'
+import { MOD_LABEL } from '../utils/shortcuts'
 
 /* ─────────────────────────────────────────────────────────────
    Responsive hook for mobile detection
@@ -917,8 +918,8 @@ export default function InvoiceModal({ initialData, isFormPage, onClose }) {
         {formContent}
         <div className="inv-actions flex gap-2 pt-4 border-t border-gray-200 dark:border-transparent">
           <button className="btn btn-outline flex-1" onClick={handleCancel}>Anulo</button>
-          <button className="btn btn-primary flex-1" onClick={save} title="Ctrl+Enter">
-            {<>{isEdit ? 'Ruaj ndryshimet' : 'Krijo Faturën'}<kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+Enter</kbd></>}
+          <button className="btn btn-primary flex-1" onClick={save} title={`${MOD_LABEL}Enter`}>
+            {<>{isEdit ? 'Ruaj ndryshimet' : 'Krijo Faturën'}<kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">{MOD_LABEL}Enter</kbd></>}
           </button>
         </div>
       </div>
@@ -937,8 +938,8 @@ export default function InvoiceModal({ initialData, isFormPage, onClose }) {
       onClose={closeModal}
       footer={<>
         <button className="btn btn-outline" onClick={closeModal}>Anulo</button>
-        <button className="btn btn-primary" onClick={save} title="Ctrl+Enter">
-          {<>{isEdit ? 'Ruaj ndryshimet' : 'Krijo Faturën'}<kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+Enter</kbd></>}
+        <button className="btn btn-primary" onClick={save} title={`${MOD_LABEL}Enter`}>
+          {<>{isEdit ? 'Ruaj ndryshimet' : 'Krijo Faturën'}<kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">{MOD_LABEL}Enter</kbd></>}
         </button>
       </>}
     >

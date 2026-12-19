@@ -89,7 +89,7 @@ function OrgAppLayout() {
   // (jo kur një formë fature/shpenzimi është tashmë e hapur — s'humbet çka po shkruhet)
   useEffect(() => {
     const onKey = (e) => {
-      if (!e.ctrlKey || e.shiftKey || e.altKey || e.metaKey || e.repeat) return
+      if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.repeat) return   // Cmd në Mac
       const key = e.key.toLowerCase()
       const target = { i: 'invoices:create', e: 'expenses:create', t: 'tasks' }[key]
       if (!target) return

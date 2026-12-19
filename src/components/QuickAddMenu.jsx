@@ -3,6 +3,7 @@ import { Plus, FileText, DollarSign, ListTodo, UserPlus, Package, CreditCard, Tr
 import { useApp } from '../context/AppContext'
 import { SupplierModal } from './SupplierModal'
 import { UserModal } from './UserModal'
+import { MOD_LABEL } from '../utils/shortcuts'
 
 /* ══════════════════════════════════════════════════════════
    Butoni "+" i header-it me menunë "Shto të re" — çdo veprim ka ikonën
@@ -10,9 +11,9 @@ import { UserModal } from './UserModal'
    Veprimet janë të njëjtat si më parë, vetëm pamja u përditësua.
 ══════════════════════════════════════════════════════════ */
 const ITEMS = [
-  { id: 'invoice',  label: 'Faturë e Re',    icon: FileText,   shortcut: 'Ctrl+I', chip: 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300' },
-  { id: 'expense',  label: 'Shpenzim i Ri',  icon: DollarSign, shortcut: 'Ctrl+E', chip: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-300' },
-  { id: 'task',     label: 'Detyrë e Re',    icon: ListTodo,   shortcut: 'Ctrl+T', chip: 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300' },
+  { id: 'invoice',  label: 'Faturë e Re',    icon: FileText,   shortcut: `${MOD_LABEL}I`, chip: 'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300' },
+  { id: 'expense',  label: 'Shpenzim i Ri',  icon: DollarSign, shortcut: `${MOD_LABEL}E`, chip: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-300' },
+  { id: 'task',     label: 'Detyrë e Re',    icon: ListTodo,   shortcut: `${MOD_LABEL}T`, chip: 'bg-amber-50 text-amber-600 dark:bg-amber-900/30 dark:text-amber-300' },
   { id: 'customer', label: 'Klient i Ri',    icon: UserPlus,   chip: 'bg-sky-50 text-sky-600 dark:bg-sky-900/30 dark:text-sky-300' },
   { id: 'item',     label: 'Produkt i Ri',   icon: Package,    chip: 'bg-violet-50 text-violet-600 dark:bg-violet-900/30 dark:text-violet-300' },
   { id: 'payment',  label: 'Pagesë e Re',    icon: CreditCard, chip: 'bg-teal-50 text-teal-600 dark:bg-teal-900/30 dark:text-teal-300' },

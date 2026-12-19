@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext'
 import { formatDate } from '../utils/dateFormat'
 import { supabase } from '../lib/supabase'
 import { isWithdrawalTask, parseWithdrawalTask, withdrawalEditPage, withdrawalPaymentId } from '../utils/withdrawalTask'
+import { MOD_LABEL } from '../utils/shortcuts'
 
 const COMPLETED_RETENTION_DAYS = 5
 
@@ -121,7 +122,7 @@ function TaskModal({ task, onClose, onSave, customers }) {
               className="flex-1 px-4 py-2 bg-blue-500 hover:bg-blue-600 dark:bg-accent dark:hover:bg-accent/90 text-white dark:text-accent-on font-bold rounded-lg transition-colors"
             >
               Ruaj
-              <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+Enter</kbd>
+              <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">{MOD_LABEL}Enter</kbd>
             </button>
             <button
               onClick={onClose}

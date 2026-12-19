@@ -14,6 +14,7 @@ import ExpenseTypeSelect from '../components/ExpenseTypeSelect'
 import VendorSelect from '../components/VendorSelect'
 import { depositedToOptions } from '../data/mockData'
 import { downloadTemplate } from '../components/ImportExcelModal'
+import { MOD_LABEL } from '../utils/shortcuts'
 const ImportExcelModal = lazy(() => import('../components/ImportExcelModal'))
 
 // sort/page defaults
@@ -375,7 +376,7 @@ export function ExpenseModal({ expense, onClose, isFormPage }) {
           <button className="btn btn-outline flex-1" onClick={onClose}>Anulo</button>
           <button className="btn btn-primary flex-1" onClick={save}>
             {isEdit ? 'Ruaj ndryshimet' : 'Regjistro'}
-            <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+Enter</kbd>
+            <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">{MOD_LABEL}Enter</kbd>
           </button>
         </div>
       </div>
@@ -397,7 +398,7 @@ export function ExpenseModal({ expense, onClose, isFormPage }) {
           <button className="btn btn-outline" onClick={onClose}>Anulo</button>
           <button className="btn btn-primary" onClick={save}>
             {isEdit ? 'Ruaj ndryshimet' : 'Regjistro'}
-            <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+Enter</kbd>
+            <kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">{MOD_LABEL}Enter</kbd>
           </button>
         </>
       }
